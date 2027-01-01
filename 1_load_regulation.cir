@@ -1,0 +1,28 @@
+* LDO 1_load_regulation
+Vin vdd 0 1.8
+Vref ref 0 0.8
+* bias: 100uA mirror
+Iref vdd nb 100u
+M6 nb nb 0 0 NCH W=50u L=1u
+M5 tail nb 0 0 NCH W=50u L=1u
+* error amplifier (5T OTA)
+M1 n1 fbin tail 0 NCH W=15u L=1u
+M2 g ref tail 0 NCH W=15u L=1u
+M3 n1 n1 vdd vdd PCH W=42u L=1u
+M4 g n1 vdd vdd PCH W=42u L=1u
+* pass transistor and its gate capacitances
+MP out g vdd vdd PCH W=2000u L=0.18u
+Cgs g vdd 3p
+Cgd g out 0.7p
+* feedback divider (Vtest is 0 V in DC, used for loop gain)
+R1 out fb 40k
+R2 fb 0 80k
+Vtest fbin fb 0
+* output capacitor with ESR
+Cout out esr 1u
+Resr esr 0 0.2
+Iload out 0 1m
+.model NCH NMOS (LEVEL=1 VTO=0.5 KP=270u LAMBDA=0.1)
+.model PCH PMOS (LEVEL=1 VTO=-0.45 KP=60u LAMBDA=0.2)
+.dc Iload 0.1m 50m 0.1m
+.end
